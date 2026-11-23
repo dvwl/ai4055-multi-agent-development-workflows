@@ -10,7 +10,7 @@ Course site and companion materials for **Pragmatic SDLC Automation: Implementin
 - **Course duration:** 3 days, 9:00 am–5:00 pm
 - **Course page:** [AI4055 course outline](https://www.dreamcatcher.asia/training/4055?scroll=1)
 - **Current materials:** Exercises for Modules 1–9, Python demos, and Copilot workspace customizations.
-- **Course structure:** Modules 1–9 across Day 1 (declarative workspace context and agent design), Day 2 (hosted tool extensibility), and Day 3 (governance and lifecycle workflows).
+- **Course structure:** Modules 1–9 across Day 1 (declarative workspace context and agent design), Day 2 (Python pro-code tool extensibility), and Day 3 (governance and lifecycle workflows).
 
 [Start Module 1 →](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/) · [Browse all exercises](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/) · [Course Info](https://www.dreamcatcher.asia/training/4055?scroll=1)
 
@@ -36,7 +36,7 @@ New learners should:
 2. [Rules and Constraints Engineering](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-2/)
 3. [Grounding and Prompt Templates](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-3/)
 
-### Day 2 — Hosted agent customization and tool extensibility
+### Day 2 — Python pro-code tool extensibility
 
 4. [The Extensibility Architecture of Copilot](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/)
 5. [Bridging the Database Context](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-5/)
@@ -53,7 +53,7 @@ New learners should:
 - `docs/` — Jekyll course landing page and module exercise pages.
 - `demos/` — runnable demos and guided activities organized by module.
 - `demos/module-1-python/` — small, dependency-free Python project for Module 1.
-- `demos/module-4-6-python/` — shared progressive FastAPI/MySQL/MCP demo (Modules 4–6).
+- `demos/module-4-6-python/` — shared progressive FastAPI/MySQL/MCP demo (Modules 4–6). It exposes schema metadata; it is not a hosted webhook service or operational-record query API.
 - `demos/capstone-python/` — synthetic multi-file starter for Module 9.
 - `.github/agents/` — workspace custom-agent examples for VS Code.
 - `.github/skills/` — a workspace Agent Skill example.

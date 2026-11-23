@@ -1,12 +1,12 @@
 ---
 layout: default
-title: "Lab 4: Human-reviewed agent workflow"
+title: "Lab 3: Human-reviewed multi-file refactor"
 permalink: /exercises/module-1/reviewed-refactor/
 parent: "Module 1: Copilot Multi-Agent Architecture"
-nav_order: 4
+nav_order: 3
 ---
 
-# Lab 4: Run a human-reviewed agent workflow
+# Lab 3: Run a human-reviewed multi-file refactor
 
 **Suggested duration:** 20 minutes
 
@@ -25,11 +25,19 @@ Keep the input collection unchanged. Preserve the existing helper behavior, and 
 
 ## Workflow
 
-1. Run the inspect-and-plan task from [Lab 1](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/inspect-and-plan/). Review the files and assumptions the planner cites.
+1. Run the inspect-and-plan task from [Lab 1](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/inspect-and-plan/). Select an available model and review the files and assumptions the planner cites.
 2. Select the implementer only after you approve the plan. Ask it to implement the change and run the relevant tests.
 3. Inspect the diff and run the tests yourself. Check filtering, ordering, tie-breaking, empty input, and input immutability.
 4. Select the reviewer. Ask for actionable findings against the refactored service and tests; do not ask it to implement fixes.
 5. Decide which findings are valid. If you request a fix, review the new diff and test evidence again.
+
+## Prompt boundary
+
+Use a short task prompt that makes scope and approval explicit:
+
+```text
+Add `find_tickets` with the requested filters and ordering. Change only the service and its tests; preserve existing helpers and input, add the edge-case tests, and wait for my approval after your plan.
+```
 
 ## Individual challenge
 

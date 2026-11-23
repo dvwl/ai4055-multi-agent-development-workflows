@@ -26,7 +26,7 @@ Open the repository root in VS Code to use its workspace agents and skill. Run t
 
 ## Module 4–6 — Python database-context tool
 
-The shared starter is organized as a progression: Module 4 selects the integration pattern and tool contract; Module 5 builds the safe API; Module 6 connects and validates the tool with Copilot.
+The shared Python starter is organized as a progression: Module 4 selects a supported tool pattern and designs the contract; Module 5 extends and tests a schema-only FastAPI API; Module 6 exposes the new summary operation through MCP and verifies a real Copilot call. The project is a local fixture/MySQL demo, not a hosted webhook service or an operational-record API.
 
 - [Module 4–6 Python demo source](https://github.com/dvwl/ai4055-multi-agent-development-workflows/tree/main/demos/module-4-6-python)
 
@@ -45,3 +45,5 @@ The shared starter is organized as a progression: Module 4 selects the integrati
 
 - [Customer Account Health Dashboard feature request](https://github.com/dvwl/ai4055-multi-agent-development-workflows/tree/main/demos/capstone-python)
 - [Capstone starter README](https://github.com/dvwl/ai4055-multi-agent-development-workflows/blob/main/demos/capstone-python/README.md)
+
+The capstone demo loads [sample account rows](https://github.com/dvwl/ai4055-multi-agent-development-workflows/blob/main/demos/capstone-python/sample_accounts.csv) from CSV into its in-memory repository. A matching [optional MySQL seed](https://github.com/dvwl/ai4055-multi-agent-development-workflows/blob/main/demos/capstone-python/seed_mysql.sql) is for disposable local Workbench inspection only; the capstone app does not connect to it. The Modules 4–6 MCP tool supplies schema metadata only; it does not return capstone records or operational telemetry.

@@ -12,21 +12,25 @@ nav_order: 2
 
 ## Goal
 
-Write a concise, testable global rule and a path-specific rule, then check their coverage and behavior.
+Generate and review a repository-tailored instruction rulebook for the Python FastAPI schema service, then test global and path-specific guidance.
+
+The source-inspection and planning steps need no service startup. If you run the API tests, use Python 3.11+ and the documented requirements; fixture mode does not require MySQL.
 
 ## Task
 
-1. Inspect the Module 1 ticket implementation and tests. Record the existing conventions before writing rules.
-2. Draft one repository rule that applies across modules and one Python-specific rule that applies only to `demos/**/*.py`.
-3. Put the rules in temporary `.instructions.md` files on a disposable branch, using `applyTo` frontmatter for scoped rules.
-4. Check the glob against both a Python source file and a Markdown exercise page. If available, inspect the VS Code customizations UI for diagnostics.
-5. Ask Copilot to plan a tiny service change. Compare its plan with the actual repo patterns; avoid broad claims that a rule guarantees behavior.
-6. Ask a peer to locate ambiguity, overlap, over-broad scope, stale commands, or a rule impossible to enforce through instructions alone.
+1. Inspect `demos/module-4-6-python/database_context/main.py`, `providers.py`, and `tests/test_api.py`. Record existing API, provider, error, and test conventions.
+2. On a disposable branch, open **Chat: Open Customizations → Instructions** or edit `.github/copilot-instructions.md` directly. You may ask Copilot to suggest a draft, but compare every rule with the source and preserve valid existing guidance.
+3. Add scoped `.instructions.md` rules with `applyTo` patterns for the API boundary, provider/data access, and tests.
+4. Check each pattern against a matching file and a non-matching file such as a course Markdown page. The sample has no UI folder.
+5. Start a fresh chat and ask Copilot to plan a bounded API change without editing. Check whether the plan follows route/provider/error/test conventions.
+6. Ask a peer to find vague, overlapping, over-broad, stale, or unenforceable rules. Revise the draft and record the evidence.
+
+If the Agent Customizations editor is unavailable in the VS Code build used for class, create or edit the supported instruction file directly. Do not present prompt instructions as an access-control guarantee.
 
 ## Challenge
 
-Create an intentionally ambiguous rule such as “make the implementation robust.” Ask two learners to interpret it independently, then replace it with observable acceptance criteria.
+Create an intentionally ambiguous rule such as “make the API robust.” Ask two learners to interpret it independently, then replace it with observable route, provider, error, and test criteria.
 
 ## Deliverable
 
-Submit the two rules, intended file matches, a short plan response, peer-review feedback, and the revision. Do not leave experimental rules in the shared branch unless the instructor approves them.
+Submit the reviewed global rules, scoped `applyTo` files, match/non-match evidence, a short plan response, peer feedback, and the revised rulebook. Do not leave experimental rules in the shared branch unless the instructor approves them.

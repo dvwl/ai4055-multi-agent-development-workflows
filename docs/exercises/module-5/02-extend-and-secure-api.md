@@ -12,17 +12,16 @@ nav_order: 2
 
 ## Objective
 
-Implement or improve one metadata operation with bounded output and backend-side validation.
+Implement a bounded schema-summary operation using the existing FastAPI/provider boundaries.
 
 ## Task
 
-1. Inspect `database_context/providers.py` and the API tests.
-2. Select one: improve the index fixture/query, verify constraint metadata, or add a focused test for a missing failure case.
-3. Write expected behavior before editing.
-4. Ask Copilot to propose a plan, then approve a narrow list of files.
-5. Implement the smallest change and add a regression test.
-6. Run the full offline test suite.
-7. Review that values are bound parameters; dynamic identifiers are checked against `SCHEMA_ALLOWLIST` before use; output remains capped.
+1. Inspect `database_context/main.py`, `providers.py`, and the API tests.
+2. Add `GET /schema/tables/{table_name}/summary` returning `table`, `columns`, `constraints`, `indexes`, and `truncated`.
+3. Reuse the provider operations; retain route authentication, allowlist checks, bounded lists, and the safe 404 behavior. Do not accept SQL from a caller.
+4. Write expected behavior, request a plan, and approve only the route/provider/test files needed.
+5. Add regression tests for an allowed table, a non-allowlisted table, and a missing API key.
+6. Run the full offline test suite and inspect the diff.
 
 ## Optional MySQL practice
 
@@ -38,4 +37,4 @@ With instructor approval, load `schema.sql` into a disposable local MySQL instan
 
 ## Deliverable
 
-One implementation/test change, exact test output, and a short threat-model note.
+The summary route, regression tests, exact test output, and a short threat-model note. Module 6 will expose this route as the `get_table_summary` MCP tool.

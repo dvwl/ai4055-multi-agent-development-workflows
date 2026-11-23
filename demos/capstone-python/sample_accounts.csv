@@ -1,0 +1,7 @@
+account_id,tenant_id,display_name,status,overdue_days,open_issue_count,last_activity_days
+1,north,Amber Studio,paused,4,0,20
+2,south,Blue Harbor,active,12,2,40
+3,north,Cedar Works,active,0,1,3
+4,north,Juniper Labs,active,15,3,1
+5,south,Maple Systems,paused,2,1,14
+6,west,Paper Kite,closed,0,0,60

@@ -16,7 +16,7 @@ Guided exercises and individual challenges are available for Modules 1–9. Some
 2. [Rules and Constraints Engineering](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-2/) — three labs
 3. [Grounding and Prompt Templates](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-3/) — three labs
 
-## Day 2 — Hosted agent customization and tool extensibility
+## Day 2 — Python pro-code tool extensibility
 
 4. [The Extensibility Architecture of Copilot](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/) — two labs
 5. [Bridging the Database Context](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-5/) — two labs

@@ -13,7 +13,7 @@ nav_order: 8
 1. [Design a dependency-aware workflow](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-8/design-workflow/)
 2. [Run the workflow and recover](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-8/run-and-recover/)
 
-Turn a broad change into inspectable stages with dependencies, decision gates, and verification. A written workflow description is not executable unless a compatible runner interprets it.
+Turn a broad change into inspectable stages with dependencies, decision gates, and verification. A written workflow description is not executable unless a compatible runner interprets it. GitHub's [dynamic workflows](https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows) are code-defined and currently documented for the Copilot app, CLI, and SDK—not VS Code; this VS Code lab runs the stages explicitly through prompt checkpoints.
 
 ## Lab: Orchestrate a multi-file refactor
 

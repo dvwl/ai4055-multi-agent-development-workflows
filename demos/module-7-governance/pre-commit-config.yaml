@@ -13,3 +13,12 @@ repos:
     hooks:
       - id: ruff
       - id: ruff-format
+  - repo: local
+    hooks:
+      - id: module-1-unit-tests
+        name: Module 1 behavior tests
+        entry: python demos/module-7-governance/run_module1_tests.py
+        language: system
+        pass_filenames: false
+        files: ^demos/module-1-python/
+        types: [python]

@@ -175,11 +175,13 @@ class MySQLProvider:
         self._validate_table(table_name)
         rows = self._fetch(
             "SELECT COLUMN_NAME AS name, COLUMN_TYPE AS type, IS_NULLABLE AS nullable, "
-            "COLUMN_DEFAULT AS `default`, COLUMN_KEY AS `key`, EXTRA AS extra "
+            "COLUMN_KEY AS `key`, EXTRA AS extra "
             "FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() "
             "AND TABLE_NAME = %s ORDER BY ORDINAL_POSITION LIMIT %s",
             (table_name, MAX_METADATA_ROWS + 1),
         )
+        for row in rows:
+            row["nullable"] = row["nullable"] == "YES"
         return self._bounded(table_name, "columns", rows)
 
     def get_constraints(self, table_name: str) -> dict[str, Any]:
@@ -207,6 +209,8 @@ class MySQLProvider:
             "AND TABLE_NAME = %s ORDER BY INDEX_NAME, SEQ_IN_INDEX LIMIT %s",
             (table_name, MAX_METADATA_ROWS + 1),
         )
+        for row in rows:
+            row["unique"] = bool(row["unique"])
         return self._bounded(table_name, "indexes", rows)
 
     def get_ddl(self, table_name: str) -> dict[str, Any]:

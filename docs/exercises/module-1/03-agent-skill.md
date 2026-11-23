@@ -1,14 +1,14 @@
 ---
 layout: default
-title: "Lab 3: Agent Skills"
+title: "Optional extension: Agent Skills"
 permalink: /exercises/module-1/agent-skill/
 parent: "Module 1: Copilot Multi-Agent Architecture"
-nav_order: 3
+nav_order: 4
 ---
 
-# Lab 3: Create and verify an Agent Skill
+# Optional extension: Create and verify an Agent Skill
 
-**Suggested duration:** 15 minutes
+**Suggested duration:** 15 minutes · Optional enrichment after the profile-aligned core labs
 
 ## Objective
 

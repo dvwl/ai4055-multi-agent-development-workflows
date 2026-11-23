@@ -24,7 +24,7 @@ A custom agent says “do not modify production configuration,” but has broad 
 
 A team wants to reserve the strongest reasoning model for complex architecture and debugging tasks.
 
-**Discuss:** How will they choose based on task risk and current plan policy? What usage evidence is available? What fallback exists when an entitlement or quota is unavailable?
+**Discuss:** How will they choose based on task risk and current plan policy? What AI-credit, budget, and usage evidence is available? What fallback exists when credits, budget, or an entitlement is unavailable?
 
 ## Scenario E — Pre-commit check
 

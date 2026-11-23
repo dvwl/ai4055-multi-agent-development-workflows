@@ -16,7 +16,7 @@ nav_order: 4
 2. Independently check tenant filters, authorization assumptions, bounded results, errors, and test coverage.
 3. Classify findings by impact, cite evidence, and record the fix or accepted limitation.
 4. Generate a structural summary from changed source files, not the initial plan. Verify each component and data flow against code.
-5. Draft a pull-request description with requirements, design, security, tests actually run, risks, and evidence.
+5. Draft a pull-request description with requirements, design, security, tests actually run, risks, and evidence. If the team has an authorized GitHub repository and facilitator approval, open a draft PR; otherwise submit the draft description only.
 6. A different authorized human makes the final approval decision. Do not merge as part of this exercise.
 
 ## Individual reflection

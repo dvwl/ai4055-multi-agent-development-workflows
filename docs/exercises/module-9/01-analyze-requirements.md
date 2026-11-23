@@ -14,7 +14,7 @@ nav_order: 1
 
 Use `demos/capstone-python/feature-request.md` as the source. Ask Copilot to produce a structured feature analysis, but do not implement anything.
 
-1. Attach the feature request and inspect the starter models/service/tests.
+1. Attach the feature request and inspect `sample_accounts.csv`, the starter models/service/tests, and (if available) the matching optional `seed_mysql.sql`.
 2. Produce sections for business objective, user roles, functional and non-functional requirements, data, API, security, acceptance criteria, assumptions, and open questions.
 3. Trace each requirement to either an existing file, a proposed change, or missing evidence.
 4. Highlight unresolved health thresholds, authorization policy, export behavior, and freshness rules. Assign each question to a human approver.

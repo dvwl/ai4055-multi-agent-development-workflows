@@ -6,7 +6,7 @@ parent: "Module 1: Copilot Multi-Agent Architecture"
 nav_order: 2
 ---
 
-# Lab 2: Create and verify custom agents
+# Lab 2: Design and verify specialist agent roles
 
 **Suggested duration:** 25 minutes
 
@@ -22,6 +22,13 @@ The workspace examples are:
 - `python-implementer` — implement an approved, bounded Python change and run relevant tests.
 - `python-reviewer` — inspect changes and tests, then report actionable findings without editing.
 
+The course profile also uses two contrasting role examples:
+
+- **Security Auditor:** inspect trust boundaries and report evidence-backed findings; do not edit.
+- **Boilerplate Generator:** create only approved scaffolding in named files; stop when requirements are missing.
+
+These are role designs, not security guarantees. Configure the tools available to each agent and verify actual tool activity.
+
 ## Task
 
 1. In VS Code, open the Agent Customizations editor from the Command Palette (**Chat: Open Customizations**) and select **Agents**.
@@ -33,7 +40,7 @@ The workspace examples are:
 
 ## Individual build
 
-Create a new agent rather than only reading the supplied samples. Choose either a **test planner** that returns scenarios and test cases, or a **documentation reviewer** that checks docs against actual source. Give it a narrow mission, an input expectation, a structured output, a stop condition, and only the tools needed for the role. Run one positive case and one case outside its scope; record what happened.
+Create or adapt one of the profile roles rather than only reading the supplied samples. Compare a read-only auditor with a bounded scaffold generator. Give each a narrow mission, inputs, output format, stop condition and appropriate tools. Run one in-scope task and one task outside its scope; record the behavior and tool calls.
 
 ## Deliverable
 

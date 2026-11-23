@@ -19,17 +19,19 @@ The exact labels in VS Code can vary by version. The labs focus on the workspace
 
 ## Learning outcomes
 
-- Explain the agent lifecycle: receive, ground, plan, act, evaluate, and report.
-- Create and test role-focused custom agents.
-- Create and invoke a reusable Agent Skill.
-- Use a planned, human-reviewed handoff to make a bounded multi-file Python change.
+- Explain how a tool-using coding agent differs from inline completion.
+- Trace the lifecycle from prompt and environment context through planning, iterative changes, evaluation and report.
+- Choose an available model for a bounded task and explain the choice.
+- Compare specialist roles such as Security Auditor and Boilerplate Generator.
+- Use prompt boundaries and human review for a first multi-file Python refactor.
 
 ## Lab sequence
 
-1. [Inspect the starter project and trace the agent lifecycle](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/inspect-and-plan/)
-2. [Create and verify custom agents](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/custom-agents/)
-3. [Create and verify an Agent Skill](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/agent-skill/)
-4. [Run the human-reviewed multi-agent workflow](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/reviewed-refactor/)
+1. [Inspect the starter project, select a model, and trace the agent lifecycle](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/inspect-and-plan/)
+2. [Design and verify specialist agent roles](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/custom-agents/)
+3. [Run the human-reviewed multi-file refactor](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/reviewed-refactor/)
+
+**Optional extension:** [Create and verify an Agent Skill](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/agent-skill/) if time permits.
 
 [Open the Python demo project](https://dvwl.github.io/ai4055-multi-agent-development-workflows/demos/)
 
@@ -37,9 +39,9 @@ The exact labels in VS Code can vary by version. The labs focus on the workspace
 
 At the end, you should be able to show:
 
-- A repository-grounded plan with relevant file paths and assumptions.
-- Three focused custom-agent configurations and evidence that you selected and tested them.
-- A skill file with a clear purpose, activation description, and test workflow.
-- A reviewed Python change, relevant tests, and an accurate report of what passed.
+- A model-selection rationale and repository-grounded plan with file paths and assumptions.
+- A specialist-role comparison with tool scopes and verified behavior.
+- A prompt boundary naming allowed files, preserved behavior and acceptance tests.
+- A reviewed Python change, relevant test output and an accurate completion report.
 
-The example agents and skill are in `.github/agents/` and `.github/skills/`. Treat them as inspectable examples; change them on a branch or make copies when performing the setup steps. For independent practice, have each learner design a distinct role (for example, test planner or documentation reviewer), explain its permitted tools, and verify it with a new task—not only reuse the instructor's prompt.
+The example agents and skill are in `.github/agents/` and `.github/skills/`. Treat them as inspectable examples; change them on a branch or make copies when performing setup. Model names and availability vary by VS Code version and plan; verify the current selector rather than promising a fixed entitlement. The skill is enrichment, not a core profile outcome.

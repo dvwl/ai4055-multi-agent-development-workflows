@@ -1,7 +1,8 @@
 import unittest
+from pathlib import Path
 
 from customer_health.models import Account
-from customer_health.repository import AccountRepository
+from customer_health.repository import AccountRepository, load_accounts_csv
 from customer_health.service import list_accounts
 
 
@@ -38,6 +39,17 @@ class ListAccountsTests(unittest.TestCase):
     def test_rejects_empty_tenant_scope(self) -> None:
         with self.assertRaises(ValueError):
             list_accounts(self.repository, " ")
+
+    def test_sample_csv_loads_synthetic_records_for_multiple_tenants(self) -> None:
+        sample_path = Path(__file__).resolve().parents[1] / "sample_accounts.csv"
+        repository = load_accounts_csv(sample_path)
+
+        tenant_counts = sum(
+            len(repository.list_for_tenant(tenant_id))
+            for tenant_id in ("north", "south", "west")
+        )
+        self.assertEqual(6, tenant_counts)
+        self.assertEqual([1, 3, 4], [account.account_id for account in repository.list_for_tenant("north")])
 
 
 if __name__ == "__main__":

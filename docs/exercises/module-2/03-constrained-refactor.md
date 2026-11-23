@@ -1,30 +1,32 @@
 ---
 layout: default
-title: "Lab 3: Constrained multi-file refactor"
+title: "Lab 3: Apply the rulebook to a Python service change"
 permalink: /exercises/module-2/constrained-refactor/
 parent: "Module 2: Rules and Constraints Engineering"
 nav_order: 3
 ---
 
-# Lab 3: Constrained multi-file refactor
+# Lab 3: Apply the rulebook to a Python service change
 
-**Time:** 45 minutes · **Mode:** individual implementation, peer review
+**Time:** 45 minutes · **Mode:** individual plan, optional implementation, peer review
 
 ## Task
 
-Use `demos/module-1-python/`. Ask Copilot to add `find_tickets` to the service with optional status and minimum-priority filters, sorted by descending priority then ascending ID. Preserve existing helpers and input immutability.
+Use `demos/module-4-6-python/` as the Python microservice example. Ask Copilot to plan `GET /schema/tables/{table_name}/summary`, composing the existing columns, constraints, and indexes operations. Preserve the API/provider boundary, API-key check, allowlist, response limits, and safe 404/503 behavior. Use fixture mode; MySQL is not required for the planning exercise.
 
-1. Run the baseline tests and save the result.
-2. Ask for a plan first. Require file paths, acceptance criteria, and edge cases; do not allow edits yet.
-3. Compare the plan with the rules from [Lab 2](write-test-instructions/). Approve or revise scope before implementation.
-4. Implement the smallest change; add tests for combinations of filters, ordering/ties, empty input, and unchanged input.
-5. Review the diff and run the tests yourself.
-6. Ask a peer to mark each requirement as evidenced, missing, or not applicable.
+This can remain plan-only. If the instructor approves implementation, use Python 3.11+ and the demo requirements from its README; do not enable MySQL just for this exercise.
+
+1. Review the global and scoped rules from [Lab 2](write-test-instructions/).
+2. Ask for a plan only. Require file paths, the current response/error contract, and tests for success, missing key, unknown table, and unavailable provider; do not allow edits yet.
+3. Compare the plan with `main.py`, `providers.py`, and `test_api.py`. Mark unsupported routes, schema fields, and assumptions.
+4. Approve a bounded change only if its acceptance criteria are clear. Use a disposable branch and fixture mode if implementing.
+5. Review the diff and tests yourself; check for arbitrary SQL, new dependencies, or unrelated edits.
+6. Ask a peer to mark each convention as evidenced, missing, or not applicable.
 
 ## Stop conditions
 
-Stop and ask for clarification if existing tests conflict with requested ordering, if Copilot proposes a new dependency, or if it changes unrelated files or public helpers.
+Stop and ask for clarification if a generated rule conflicts with the existing API contract, if the request implies unapproved data exposure, or if Copilot invents a route or schema field.
 
 ## Success evidence
 
-Passing test output, a focused diff, a checklist mapping each acceptance criterion to a test, and one example of a rule that helped—or failed to help—constrain the change.
+An evidence-backed plan, a convention-to-file map, a focused diff and test output if implementation was approved, plus one example of a rule that helped—or failed to help—constrain the change.

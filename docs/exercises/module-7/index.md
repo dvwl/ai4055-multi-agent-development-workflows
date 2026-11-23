@@ -24,15 +24,15 @@ Discuss the distinction between public-code matching controls, content exclusion
 
 ## Lab 2: Build a resource plan
 
-Complete `demos/module-7-governance/usage-plan.csv` with representative tasks, the minimum suitable model/workflow, expected verification, and escalation criteria. Use current account policy and observed usage data if available. Treat any estimates as local planning assumptions, not guaranteed prices, quotas, or entitlements.
+Complete `demos/module-7-governance/usage-plan.csv` with representative tasks, the minimum suitable model/workflow, expected verification, and escalation criteria. Copilot usage-based billing is metered in AI Credits from token use and model-specific rates. Check current [individual](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) or [organization/enterprise](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing) policy, pricing, and applicable budgets. Mark missing cohort/account evidence unknown; do not treat allowances or rates as permanent.
 
 Compare a routine task, a cross-file change, and a high-impact security/data task. Explain when to stop or escalate instead of simply selecting a more capable model.
 
 ## Lab 3: Add local and CI quality gates
 
 1. Inspect `demos/module-7-governance/pre-commit-config.yaml` and identify each hook's purpose and limits.
-2. In a disposable branch, install `pre-commit` only if the facilitator approves the environment change: `python -m pip install pre-commit`.
-3. Run `pre-commit run --all-files` and the Python tests; introduce a harmless whitespace issue in a disposable file to observe feedback.
+2. In a disposable clone/copy of this course repo, install `pre-commit` only if the facilitator approves the environment change: `python -m pip install pre-commit`. The sample paths assume this repository layout.
+3. Run `pre-commit run --all-files`; the sample runs Ruff and the Module 1 unit tests when Module 1 Python files change. Introduce a harmless whitespace issue and, in a disposable copy, a behavior regression covered by an existing test to observe both kinds of feedback.
 4. Explain why a local hook is a convenience gate, not an authorization boundary; required CI and branch protections must be configured on the hosting platform.
 
 ## Deliverable

@@ -23,6 +23,9 @@ Open the repository root in VS Code. Inspect:
 - `.github/instructions/python-tests.instructions.md`
 - `.github/agents/python-reviewer.agent.md`
 - `.github/prompts/08-refactor-plan.prompt.md`
+- `demos/module-4-6-python/database_context/main.py` — API boundary
+- `demos/module-4-6-python/database_context/providers.py` — fixture/MySQL data access
+- `demos/module-4-6-python/tests/test_api.py` — API contract tests
 
 Classify each rule in this worksheet:
 
@@ -30,10 +33,11 @@ Classify each rule in this worksheet:
 |---|---|---|
 | Never commit secrets |  |  |
 | Use parameterized SQL in the database adapter |  |  |
+| Keep schema access inside the provider; do not add arbitrary SQL |  |  |
 | Review only; do not modify files |  |  |
 | For this change, preserve the current public function signature |  |  |
 
-Ask Copilot to explain which instructions it considers applicable to `demos/module-1-python/customer_ops/service.py` and `tests/test_service.py`. Inspect the source files and files referenced by the agent; do not treat the model's explanation as authoritative proof of instruction loading.
+Ask Copilot which instructions should apply to `main.py`, `providers.py`, and `tests/test_api.py`. Verify the paths and frontmatter yourself; do not treat the model's explanation as proof that a rule was loaded.
 
 ## Example response
 
@@ -43,7 +47,7 @@ The example distinguishes guidance from checks that only run when invoked. Verif
 
 ## Individual extension
 
-Add one proposed rule for a new module, then decide the narrowest scope that still makes it reusable. Identify one rule that should be enforced outside the prompt (for example, through CI or repository permissions).
+Add one proposed rule for the API or provider path, then decide the narrowest scope that still makes it reusable. The sample has no UI folder; do not invent one. Identify one rule that must be enforced outside the prompt (for example, through CI or repository permissions).
 
 ## Evidence
 

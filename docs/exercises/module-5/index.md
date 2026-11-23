@@ -22,7 +22,7 @@ Build a small Python API that exposes approved MySQL schema context—not a gene
 1. [Run the schema API](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-5/run-schema-api/)
 2. [Extend and secure the API](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-5/extend-secure-api/)
 
-## Guided exercise: inspect and verify the API
+## Guided exercise: inspect and extend the API
 
 1. Follow the setup and test steps in the demo README. Start the API in synthetic mode and open its local OpenAPI page.
 2. Call `GET /schema/tables`, then retrieve columns, constraints, indexes, and DDL for an allowed sample table.
@@ -30,6 +30,8 @@ Build a small Python API that exposes approved MySQL schema context—not a gene
 4. Trace a table name from the route to the repository. Identify where the allowlist is checked and where ordinary SQL values are parameterized.
 5. Review the response-size and metadata-row caps. Explain why prompt instructions alone cannot enforce them.
 6. If a local MySQL instance is available, use the synthetic schema script and a dedicated read-only account, configure `.env`, then repeat the checks against the active database. Do not use production data.
+
+Complete Lab 2 by implementing `GET /schema/tables/{table_name}/summary`. Return bounded columns, constraints, and indexes with one truncation indicator; preserve authentication and the safe not-found behavior. Module 6 then connects this route through a named MCP tool. The demo exposes schema metadata only, not customer or order records.
 
 ## Deliverable and acceptance criteria
 

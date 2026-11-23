@@ -17,7 +17,7 @@ nav_order: 9
 
 ## Scenario
 
-Deliver a **Customer Account Health Dashboard** enhancement for a customer-operations application. Use the Python starter in `demos/capstone-python/` and the approved local database-context tool from Modules 4–6 where available.
+Deliver a **Customer Account Health Dashboard** enhancement for a customer-operations application. Use the Python starter and `sample_accounts.csv` in `demos/capstone-python/`; the optional `seed_mysql.sql` loads the same synthetic rows into a separate disposable local MySQL database for Workbench inspection. The Python app loads the CSV into memory and does not connect to MySQL. The Modules 4–6 database-context tool returns schema metadata only, not account records or telemetry.
 
 The supplied [feature request](https://github.com/dvwl/ai4055-multi-agent-development-workflows/blob/main/demos/capstone-python/feature-request.md) intentionally contains unanswered business questions. Analyze and record them before implementation; do not let Copilot invent policy.
 
@@ -31,11 +31,11 @@ Use this extension for a second requirement slice, additional regression/securit
 
 1. **Analyze requirements:** create a structured feature analysis with users, functional/non-functional requirements, data, APIs, security constraints, acceptance criteria, assumptions, and open questions.
 2. **Ground the workspace:** inspect global and scoped instructions, prompt/skill resources, existing code, tests, and interfaces. Attach critical files explicitly.
-3. **Retrieve approved context:** use the local database-context MCP tools for schema and explicitly allowed synthetic operational data. Verify returned facts against the local database.
+3. **Retrieve approved context:** use the local database-context MCP tools for schema metadata only. The current starter has no operational-telemetry query; do not claim that it returns account status or customer records. Use the capstone's synthetic fixture locally, and mark telemetry unavailable unless the facilitator supplies a separately reviewed tool.
 4. **Plan and approve:** propose architecture, affected files, dependency order, tests, risks, and unresolved decisions. Get human approval before implementation.
 5. **Implement in stages:** make small multi-file changes in dependency order, with review checkpoints.
 6. **Verify:** run focused and full tests, lint/type checks if configured, and inspect access boundaries and the final diff.
-7. **Prepare a pull request:** use a feature branch, stage only intended files, and write an evidence-backed PR summary. Creating a PR is not merging it.
+7. **Prepare a pull request:** use a feature branch, stage only intended files, and write an evidence-backed PR summary. If repository access and facilitator approval are available, open a draft PR; creating one is not merging it.
 8. **Summarize structure:** describe actual changed components and data flows from the final code, not just the original plan.
 9. **Review and govern:** conduct a separate code/security review, triage findings, and leave merge approval to an authorized human.
 
@@ -52,7 +52,7 @@ Small groups may rotate roles. One person must not approve their own change sole
 ## Deliverables
 
 - Feature analysis and decision log.
-- Schema/telemetry evidence with source and freshness noted.
+- Schema evidence with source/freshness noted, plus an explicit note that operational telemetry is not exposed by the current MCP starter.
 - Approved architecture and dependency-aware implementation plan.
 - Reviewed code diff and test/check output.
 - Pull-request description and structural summary.

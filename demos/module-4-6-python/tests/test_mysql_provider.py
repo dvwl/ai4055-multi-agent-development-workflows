@@ -2,7 +2,7 @@ import os
 import unittest
 from unittest.mock import patch
 
-from database_context.providers import MySQLProvider, TableUnavailable
+from database_context.providers import FixtureProvider, MySQLProvider, TableUnavailable
 
 
 class FakeCursor:
@@ -32,6 +32,52 @@ class FakeConnection:
 
 
 class MySQLProviderTests(unittest.TestCase):
+    def test_column_shape_matches_fixture_and_normalizes_nullability(self) -> None:
+        validation = FakeConnection([{"TABLE_NAME": "customers"}])
+        columns = FakeConnection(
+            [
+                {"name": "email", "type": "varchar(255)", "nullable": "NO", "key": "UNI", "extra": ""},
+                {"name": "display_name", "type": "varchar(120)", "nullable": "YES", "key": "", "extra": ""},
+            ]
+        )
+        connections = iter([validation, columns])
+        with patch.dict(
+            os.environ,
+            {
+                "MYSQL_HOST": "127.0.0.1",
+                "MYSQL_DATABASE": "training_company",
+                "MYSQL_USER": "reader",
+                "MYSQL_PASSWORD": "local-only",
+            },
+        ):
+            provider = MySQLProvider(connector=lambda **kwargs: next(connections))
+            result = provider.get_columns("customers")
+
+        fixture_keys = set(FixtureProvider().get_columns("customers")["columns"][0])
+        self.assertEqual(fixture_keys, set(result["columns"][0]))
+        self.assertIs(result["columns"][0]["nullable"], False)
+        self.assertIs(result["columns"][1]["nullable"], True)
+
+    def test_index_uniqueness_is_a_boolean(self) -> None:
+        validation = FakeConnection([{"TABLE_NAME": "customers"}])
+        indexes = FakeConnection(
+            [{"name": "PRIMARY", "column": "customer_id", "sequence": 1, "unique": 1, "type": "BTREE"}]
+        )
+        connections = iter([validation, indexes])
+        with patch.dict(
+            os.environ,
+            {
+                "MYSQL_HOST": "127.0.0.1",
+                "MYSQL_DATABASE": "training_company",
+                "MYSQL_USER": "reader",
+                "MYSQL_PASSWORD": "local-only",
+            },
+        ):
+            provider = MySQLProvider(connector=lambda **kwargs: next(connections))
+            result = provider.get_indexes("customers")
+
+        self.assertIs(result["indexes"][0]["unique"], True)
+
     def test_rejects_unallowlisted_identifier_before_connecting(self) -> None:
         connect_calls: list[object] = []
         provider = MySQLProvider(connector=lambda **kwargs: connect_calls.append(kwargs))
@@ -43,7 +89,9 @@ class MySQLProviderTests(unittest.TestCase):
 
     def test_table_name_is_bound_as_a_value_after_allowlist_check(self) -> None:
         validation = FakeConnection([{"TABLE_NAME": "customers"}])
-        columns = FakeConnection([{"name": "customer_id", "type": "bigint"}])
+        columns = FakeConnection(
+            [{"name": "customer_id", "type": "bigint", "nullable": "NO", "key": "PRI", "extra": ""}]
+        )
         connections = iter([validation, columns])
         with patch.dict(
             os.environ,

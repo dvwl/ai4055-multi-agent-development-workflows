@@ -19,7 +19,9 @@ Use `demos/module-7-governance/usage-plan.csv`. For each scenario, record a fitt
 3. Change authorization or tenant-scoping behavior.
 4. Investigate production telemetry (discussion only; do not access production systems).
 
-Use the model/access policy actually available to your training cohort. If the course has no account-specific usage telemetry, mark the estimate **unknown** rather than inventing a quota, price, or premium multiplier.
+Copilot usage-based billing is measured in GitHub AI Credits from input, output, and cached tokens at model-specific rates. Check the current [individual billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/individuals/billing) or [organization/enterprise billing](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/billing), [model pricing](https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing), and applicable [budgets](https://docs.github.com/en/copilot/concepts/billing-and-usage/organizations-and-enterprises/budgets). Do not copy plan allowances or rates into the worksheet as permanent facts.
+
+Use the model/access policy and actual billing evidence available to your training cohort. If account usage, plan, or budget information is unavailable, mark the estimate **unknown** rather than inventing a limit, price, or multiplier.
 
 ## Individual exercise
 

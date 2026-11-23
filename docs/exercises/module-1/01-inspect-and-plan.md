@@ -6,13 +6,13 @@ parent: "Module 1: Copilot Multi-Agent Architecture"
 nav_order: 1
 ---
 
-# Lab 1: Inspect the project and plan before editing
+# Lab 1: Select a model, inspect and plan before editing
 
 **Suggested duration:** 25 minutes
 
 ## Objective
 
-Use Agent Mode to explore an unfamiliar Python workspace and produce an evidence-backed plan without changing files.
+Use Agent Mode to explore an unfamiliar Python workspace and produce an evidence-backed plan without changing files. Choose an available model for the task and state why it fits.
 
 ## Setup
 
@@ -25,10 +25,11 @@ Use Agent Mode to explore an unfamiliar Python workspace and produce an evidence
    ```
 
    Confirm that the tests pass before asking Copilot to change anything.
+4. Open the model selector. Choose an available fast model (or simply Copilot Fusion) for this bounded inspection, or a deeper-reasoning model if the repository question requires cross-file trade-offs. Record the model shown and your reason; availability varies by account and editor version. Compare current options in [GitHub's AI model comparison](https://docs.github.com/en/copilot/reference/ai-models/model-comparison). Copilot Fusion can select models and execution patterns automatically; it is not a single model choice ([Fusion overview](https://docs.github.com/en/copilot/concepts/models/copilot-fusion)).
 
 ## Task
 
-Start a new Agent Mode conversation. Ask it to:
+Start a new Agent Mode conversation using the selected model. Ask it to:
 
 - Trace how a ticket is represented and how the service filters and sorts tickets.
 - Name the files and tests that support its explanation.
@@ -52,7 +53,7 @@ Repeat the task in a fresh chat, changing the minimum priority or filter to a di
 
 ## Deliverable
 
-Save or capture the plan. Check that it cites real files, preserves the existing helper behavior, and identifies test cases for filters, order, ties, empty input, and input immutability.
+Save or capture the plan and model-selection rationale. Check that it cites real files, preserves existing helper behavior, and identifies test cases for filters, ordering, ties, empty input, and input immutability.
 
 ## Debrief
 

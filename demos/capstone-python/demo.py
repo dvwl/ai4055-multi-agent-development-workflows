@@ -1,18 +1,13 @@
 """Print a tenant-scoped page from the synthetic capstone data."""
 
-from customer_health.models import Account
-from customer_health.repository import AccountRepository
+from pathlib import Path
+
+from customer_health.repository import load_accounts_csv
 from customer_health.service import list_accounts
 
 
 def main() -> None:
-    repository = AccountRepository(
-        [
-            Account(1, "north", "Amber Studio", "paused", 4, 0, 20),
-            Account(2, "south", "Blue Harbor", "active", 12, 2, 40),
-            Account(3, "north", "Cedar Works", "active", 0, 1, 3),
-        ]
-    )
+    repository = load_accounts_csv(Path(__file__).with_name("sample_accounts.csv"))
     for account in list_accounts(repository, "north"):
         print(
             f"{account.account_id}: {account.display_name} "

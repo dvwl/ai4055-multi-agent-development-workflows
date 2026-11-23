@@ -6,7 +6,7 @@ Help authorized customer-operations staff find accounts that may need follow-up 
 
 ## Existing data available in this starter
 
-The synthetic records include account ID, tenant ID, display name, account status, overdue days, open issue count, and last activity date. Treat the repository and any approved database-context tool as the source of truth; do not infer additional schema fields.
+The synthetic records in `sample_accounts.csv` include account ID, tenant ID, display name, account status, overdue days, open issue count, and last activity age in days. `seed_mysql.sql` contains matching optional rows for a disposable local MySQL database. The Python demo loads the CSV into its in-memory repository; it does not connect to MySQL. Treat the repository and any approved database-context tool as the source of truth; do not infer additional schema fields.
 
 ## Functional requirements
 

@@ -12,18 +12,18 @@ nav_order: 2
 
 ## Challenge
 
-Demonstrate that the answer depends on a live tool result rather than model recall.
+Finish the Module 5 code change by exposing `GET /schema/tables/{table_name}/summary` as the named MCP tool `get_table_summary`. Demonstrate that the answer depends on a live tool result rather than model recall.
 
-1. Ask a natural-language question about table columns without naming the tool.
-2. Inspect which tool Copilot calls and the raw structured response.
-3. Compare the output to `schema.sql` in fixture mode or MySQL Workbench in live mode.
-4. Ask about a nonexistent table and verify the safe rejection.
-5. Ask an unsupported question about business records; show that the tool does not expose them and the assistant states the limitation.
+1. Run the API tests and confirm the summary route handles an allowed and non-allowlisted table.
+2. Ask a natural-language schema question without naming the tool.
+3. Inspect the `get_table_summary` invocation and structured response.
+4. Compare columns, constraints, and indexes with `schema.sql` in fixture mode or MySQL Workbench in live mode.
+5. Ask for customer/order records; verify the assistant reports that this schema-only tool does not expose business data.
 6. Stop the API, repeat a request, and locate the failing layer. Restart the API and verify recovery.
 
 ## Optional extension
 
-Implement or test one new **read-only schema** tool, such as a foreign-key relationship summary. Restrict it to allowlisted tables, bound the result, add a test for an unknown table, and explicitly register only the tool required. Do not add generic SQL execution.
+Add one additional **read-only schema** operation. Restrict it to allowlisted tables, bound the result, test unknown-table handling, and explicitly register only the required tool. Do not add generic SQL execution.
 
 ## Peer scorecard
 

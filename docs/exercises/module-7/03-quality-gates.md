@@ -17,11 +17,11 @@ Use a disposable branch or copy. The sample hooks download third-party code when
 ## Steps
 
 1. Inspect `demos/module-7-governance/pre-commit-config.yaml`. For each hook, name the defect it catches and what it cannot prove.
-2. If approved, install `pre-commit` and copy the sample configuration to a disposable repository root.
-3. Run `pre-commit run --all-files` and the Module 1 tests. Record actual results.
-4. Introduce trailing whitespace in a temporary file, run the hook again, and record what it detects/fixes. Revert only your temporary test file change.
-5. Explain why the local hook can be skipped and why a required CI check / protected branch is needed for team enforcement.
-6. Sketch which checks should be required in CI and which require human review (for example, authorization logic).
+2. If approved, install `pre-commit` and use the sample configuration in a disposable clone/copy of this course repo; its local test-runner path assumes the repository layout.
+3. Run `pre-commit run --all-files` and record actual results. The sample includes Ruff and a local Module 1 unit-test hook scoped to Module 1 Python changes.
+4. In a disposable copy, make a behavior change that breaks a known test and confirm the hook fails; restore only that temporary change. Also observe a formatting hook on a throwaway file.
+5. Explain why a local hook can be skipped and why a required CI check / protected branch is needed for team enforcement.
+6. State what the tests do not prove; recommend human review for policy, authorization, and untested behavior.
 
 ## Deliverable
 

@@ -10,7 +10,7 @@ nav_order: 0
 
 **Start here before Module 1.** This short setup gets your GitHub account, VS Code workspace, and Copilot Chat ready for the instructor walkthroughs and hands-on labs.
 
-In the live walkthroughs, the instructor uses the same exercise prompts shown on these pages and runs the lab in VS Code through its stretch goal. Learners can follow along, then continue with the optional challenge or variation.
+In live walkthroughs, the instructor uses the same prompts shown on the exercise pages to demonstrate the core workflow, then stops before stretch goals. Learners can follow along or observe, and attempt the stretch goal during dedicated lab time.
 
 ## Learning outcomes
 

@@ -9,9 +9,16 @@ nav_order: 3
 
 ## How to use the demos
 
-The `demos/` folders are the **shared starter projects and materials for the instructor's live, green-screen walkthroughs**. The instructor runs the matching exercise in VS Code through its stretch goal while learners follow along in their own clone. After the walkthrough, learners can continue with the stretch goal or individual variation on the exercise page. The demos and exercises are two views of the same hands-on work, not separate tracks.
+The `demos/` folders are the **shared starter projects and materials for the instructor's live, green-screen walkthroughs**. The instructor opens this page, follows the matching exercise in VS Code, and demonstrates the core workflow through its normal success criteria—then stops before the stretch goal. Learners may follow along in their own clone or observe. During the dedicated lab/exercise period, learners use the exercise page to attempt the stretch goal or individual variation. The demos and exercises are two views of the same hands-on work, not separate tracks.
 
 Start with [Module 0](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-0/) to sign in, clone the repository, open its root in VS Code, and locate Copilot Chat. Each exercise lab has a **task-specific prompt learners can copy and paste directly into Copilot Chat**; the presenter can use the same prompt for the live walkthrough.
+
+### Suggested delivery flow
+
+1. **Before class:** Learners complete Module 0 and open the repository root in VS Code.
+2. **Live demo:** Open the relevant demo and exercise pages. Run the copy/paste prompts and show the core workflow, checks, and evidence. Pause before the stretch goal.
+3. **Dedicated learner practice:** Learners continue from the stretch goal or individual variation at their own pace. They can use the same prompts and compare their evidence with the demo.
+4. **Debrief:** Review results, decisions, and common issues; distinguish what was demonstrated from what learners verified themselves.
 
 ### Module 1 — Python project and Security Auditor walkthrough
 

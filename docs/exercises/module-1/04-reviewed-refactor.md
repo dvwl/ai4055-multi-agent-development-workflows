@@ -28,9 +28,13 @@ Keep the input collection unchanged. Preserve the existing helper behavior, and 
 1. Run the inspect-and-plan task from [Lab 1](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/inspect-and-plan/). Select an available model and review the files and assumptions the planner cites. For a guided sequence, paste this prompt into a general-purpose Agent chat:
 
    ```text
-   Use the planner, implementer, and reviewer agents in sequence to add `find_tickets` to the Module 1 ticket service. It must support optional status and minimum-priority filters, order by descending priority then ascending ticket ID, preserve the input and existing helper behavior, and include edge-case tests. First inspect and propose a plan with the exact files and tests; wait for my approval before implementing. After implementation, run the relevant tests and show the diff. Then ask the reviewer agent for findings only; do not let it edit. Stop for my decision on any proposed fix.
+   Use the planner, implementer, and reviewer agents in sequence to add `find_tickets` to the Module 1 ticket service. It must support optional status and minimum-priority filters, order by descending priority then ascending ticket ID, preserve the input and existing helper behavior, and include edge-case tests. First inspect and propose a plan with the exact files and tests; wait for my approval before implementing. After implementation, run `python -m unittest discover -s tests -v` from `demos/module-1-python/` in the VS Code integrated terminal, show the actual output, and show the diff. Then ask the reviewer agent for findings only; do not let it edit. Stop for my decision on any proposed fix. Do not claim a test passed unless you ran it.
    ```
-2. Select the implementer only after you approve the plan. Ask it to implement the change and run the relevant tests.
+2. Select the implementer only after you approve the plan. Ask it to implement the change and run the relevant tests. From `demos/module-1-python/`, the command is:
+
+   ```powershell
+   python -m unittest discover -s tests -v
+   ```
 3. Inspect the diff and run the tests yourself. Check filtering, ordering, tie-breaking, empty input, and input immutability.
 4. Select the reviewer. Ask for actionable findings against the refactored service and tests; do not ask it to implement fixes.
 5. Decide which findings are valid. If you request a fix, review the new diff and test evidence again.

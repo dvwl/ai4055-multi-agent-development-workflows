@@ -27,11 +27,17 @@ Consider custom agent, MCP server/tool, backend API, webhook, IDE extension, and
 
 ## Steps
 
-1. Sketch user → Copilot surface → agent → tool client → backend → protected system.
-2. Mark the initiating actor, transport, authentication owner, authorization owner, and data boundary.
-3. Identify which capability the custom agent file configures and which capability the actual tool server provides.
-4. Check current VS Code support for the target harness before committing to an integration.
-5. Swap one scenario with another pair and critique their chosen pattern.
+1. Before sketching, paste this prompt into Copilot Chat to compare the scenarios and integration patterns:
+
+   ```text
+   Analyze the four scenarios in this lab and recommend the right extension pattern for each: custom agent, MCP server/tool, backend API, webhook, IDE extension, or Copilot SDK. For each, show the initiating actor, Copilot surface, transport, authentication and authorization owners, data boundary, and one rejected alternative. Pay special attention to why a user-initiated local schema lookup is not a webhook. Check current VS Code support where relevant, cite sources, and do not implement anything.
+   ```
+
+2. Sketch user → Copilot surface → agent → tool client → backend → protected system.
+3. Mark the initiating actor, transport, authentication owner, authorization owner, and data boundary.
+4. Identify which capability the custom agent file configures and which capability the actual tool server provides.
+5. Check current VS Code support for the target harness before committing to an integration.
+6. Swap one scenario with another pair and critique their chosen pattern.
 
 ## Example request path
 

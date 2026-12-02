@@ -8,7 +8,7 @@ nav_order: 6
 
 # Module 6: Hands-On Technical Lab
 
-Run the shared Python FastAPI schema-context API and connect it to a supported MCP tool bridge. The included sample is read-only and synthetic by default; no cloud service or MySQL installation is required for the offline portion.
+Run the shared Python FastAPI schema-context API in fixture mode and connect it to a supported MCP tool bridge. The included sample is read-only and synthetic by default. **No MySQL Server, Workbench, WSL, Docker, cloud service, or database account is required** for the course workflow; live MySQL is optional comparison practice only.
 
 ## Learning outcomes
 
@@ -24,9 +24,9 @@ Run the shared Python FastAPI schema-context API and connect it to a supported M
 
 ## Lab sequence
 
-1. Open the course repository root in VS Code so workspace agents and instructions are discoverable. In the integrated terminal, change to `demos/module-4-6-python/` and follow its README setup steps.
+1. Open the course repository root in VS Code so workspace agents and instructions are discoverable. In the integrated terminal, change to `demos/module-4-6-python/` and follow its README setup steps. Copy `.env.example` to `.env`; the app loads `.env` by default, not `.env.local`. Keep the file local and use fixture mode unless doing the optional MySQL comparison.
 2. Run the tests, start the API on `127.0.0.1`, and inspect the health and schema routes. Complete the Module 5 implementation lab: make one bounded, read-only API/provider change and add a regression test before connecting Copilot.
-3. Configure `.env` and a local MySQL read-only account only if performing live verification. The included SQL schema is synthetic; never substitute production credentials or records.
+3. Continue in fixture mode by default. Configure `.env` and a local MySQL read-only account only if performing optional live verification. The included SQL schema is synthetic; never substitute production credentials or records.
 4. Start the API, then enable the documented stdio MCP server configuration with `get_table_summary` registered. Verify the tools are discovered and inspect that tool invocation and its response.
 5. Ask for a table's columns and constraints. Compare the answer with the API result and, when using MySQL, `DESCRIBE`, `SHOW CREATE TABLE`, or `SHOW INDEX` output.
 6. Test an unallowlisted table and document the backend rejection. Record whether the evidence came from the fixture or a live MySQL connection.
@@ -35,7 +35,7 @@ Run the shared Python FastAPI schema-context API and connect it to a supported M
 
 - Offline Python tests pass and the synthetic API responds with bounded schema metadata.
 - The MCP bridge exposes the new `get_table_summary` operation and other named, read-only schema tools; it does not expose raw SQL or business records.
-- Any MySQL connection is local, read-only, allowlisted, and configured with secrets outside source control.
+- Any optional MySQL connection is local, read-only, allowlisted, and configured with secrets outside source control. If MySQL is unavailable, fixture-mode evidence is sufficient for the core lab; mark live-MySQL verification as not performed.
 - A human verifies the tool trace and response against the source schema. A plausible Copilot answer alone is not evidence.
 
 ## Verification boundary
@@ -44,7 +44,7 @@ The included unit/API tests require no MySQL or Copilot account. Live MySQL quer
 
 ## Optional MySQL setup
 
-Workbench is a client and needs a MySQL Server. The demo README documents both [Workbench with a local server](https://dev.mysql.com/downloads/workbench/) and [Docker Desktop with the official MySQL image](https://hub.docker.com/_/mysql); both paths use synthetic data and a restricted API account.
+This is optional and can be skipped without blocking the lab. Workbench is a client and needs a MySQL Server. The demo README documents both [Workbench with a local server](https://dev.mysql.com/downloads/workbench/) and [Docker Desktop with the official MySQL image](https://hub.docker.com/_/mysql); both paths use synthetic data and a restricted API account.
 
 ## Independent challenge and reflection
 

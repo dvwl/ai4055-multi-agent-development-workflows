@@ -16,7 +16,11 @@ Separate product/organization policy from repository guidance and from review ob
 
 ## Steps
 
-1. Read Scenarios A–C in `demos/module-7-governance/policy-review.md`.
+1. Read Scenarios A–C in `demos/module-7-governance/policy-review.md`, then ask Copilot to map controls by pasting:
+
+   ```text
+   Analyze Scenarios A–C in `demos/module-7-governance/policy-review.md`. For each, identify the policy owner, scope, enforcement point, verification evidence, and residual risk. Compare a custom-agent instruction with product-supported content exclusion or repository permissions, and explain which control actually blocks an action. Use current official documentation for product-policy claims, cite the URL and date checked if available, and do not present Copilot settings as legal clearance. Add one hypothetical unlicensed-dependency case and recommend human review plus a license-check step. Do not modify policy files.
+   ```
 2. For each, fill in: policy owner, scope, enforcement point, verification evidence, and residual risk.
 3. Check the current public-code matching and content-exclusion documentation for the actual training product/plan. Record the URL and date checked; do not assume settings guarantee originality or act as blanket legal clearance.
 4. Compare an agent instruction (“do not read this path”) with a product-supported content exclusion or repository permission. Identify which is enforceable and how to verify it.

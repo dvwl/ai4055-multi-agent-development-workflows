@@ -25,7 +25,13 @@ Use the model/access policy and actual billing evidence available to your traini
 
 ## Individual exercise
 
-Choose one task and compare a narrow, staged workflow with a broad “do everything” prompt. Estimate which work can be verified cheaply and which requires a human decision. State a stop/escalation condition.
+Choose one task and compare a narrow, staged workflow with a broad “do everything” prompt. Paste this prompt into Copilot Chat to draft the worksheet:
+
+```text
+Use `demos/module-7-governance/usage-plan.csv` to create a worksheet for these tasks: explain a unit test, plan an API/repository change, change authorization or tenant scoping, and discuss production telemetry without accessing production. For each, recommend a workflow, assess task risk, identify required verification evidence, and state when to escalate. Use current plan/model/billing evidence only if I provide it; otherwise mark unknown. Do not invent prices or quotas, include personal usage/account details, or edit the shared CSV.
+```
+
+Estimate which work can be verified cheaply and which requires a human decision. State a stop/escalation condition.
 
 ## Deliverable
 

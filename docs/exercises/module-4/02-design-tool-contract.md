@@ -16,18 +16,24 @@ Specify an approved operation before implementing the backend.
 
 ## Contract task
 
-Design `get_table_columns(table_name)` for the synthetic training schema. Include:
+1. Ask Copilot for a draft contract by pasting this prompt:
 
-- Input type, required/optional status, and validation.
-- Example successful response and maximum result size.
-- Unknown table, unauthorized request, and database-unavailable behavior.
-- Authentication and authorization responsibilities.
-- Data that must not be returned.
-- Logging and correlation data that must not leak secrets.
+   ```text
+   Design a contract for `get_table_columns(table_name)` over the synthetic training schema. Specify input validation, successful response and hard size bound, unknown-table/unauthorized/database-unavailable behavior, authentication and authorization responsibilities, excluded data, and safe logging. Then threat-review SQL punctuation/injection, a non-allowlisted table, oversized metadata, missing credentials, and a request for arbitrary SQL. Identify the backend control and safe response for each. Do not implement the conceptual `get_latest_orders` redesign or add generic SQL/URL tools.
+   ```
+
+2. Review and complete the design for `get_table_columns(table_name)`. Include:
+
+   - Input type, required/optional status, and validation.
+   - Example successful response and maximum result size.
+   - Unknown table, unauthorized request, and database-unavailable behavior.
+   - Authentication and authorization responsibilities.
+   - Data that must not be returned.
+   - Logging and correlation data that must not leak secrets.
 
 ## Threat review
 
-Review your design against these requests:
+Review the contract against these requests:
 
 1. A table name containing SQL punctuation or an injection attempt.
 2. A valid table outside the approved schema allowlist.

@@ -16,7 +16,11 @@ Choose one slice from the approved plan that does **not** depend on unresolved h
 
 ## Steps
 
-1. Confirm allowed files and acceptance criteria with the technical lead.
+1. Confirm allowed files and acceptance criteria with the technical lead. After approval, paste:
+
+   ```text
+   Using the team's approved capstone plan, select one approved implementation slice that does not depend on unresolved health thresholds or authorization policy. Confirm the allowed files and acceptance criteria with me first. Implement the slice in dependency order, preserve tenant scoping, and add focused tests for empty results, invalid input, pagination bounds, and cross-tenant separation as applicable. From `demos/capstone-python/`, run `python -m unittest discover -s tests -v`, inspect the full diff, and report only checks you actually ran. If no safe approved slice exists, stop and explain the blocker instead of guessing.
+   ```
 2. Implement in dependency order with small checkpoints.
 3. Add focused tests, including empty results, invalid input, pagination bounds, and cross-tenant separation as applicable.
 4. Run the exact documented command from `demos/capstone-python/`:

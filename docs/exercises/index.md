@@ -8,7 +8,11 @@ has_children: true
 
 # Course exercises
 
-Guided exercises and individual challenges are available for Modules 1–9. Some labs require a local Python environment, and the Modules 4–6 end-to-end tool connection requires a compatible Copilot MCP setup.
+Start with [Module 0: GitHub Copilot introduction](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-0/) for GitHub account, VS Code, repository, and Chat setup. Guided exercises and individual challenges then continue through Modules 1–9. Each lab page includes a ready-to-paste prompt for Copilot Chat. Some labs require a local Python environment, and the Modules 4–6 end-to-end tool connection requires a compatible Copilot MCP setup.
+
+## Before Day 1
+
+0. [GitHub Copilot introduction](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-0/) — account, VS Code, clone, and first chat
 
 ## Day 1 — Declarative workspace context and agent design
 

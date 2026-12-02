@@ -17,7 +17,13 @@ Use `demos/module-4-6-python/` as the Python microservice example. Ask Copilot t
 This can remain plan-only. If the instructor approves implementation, use Python 3.11+ and the demo requirements from its README; do not enable MySQL just for this exercise.
 
 1. Review the global and scoped rules from [Lab 2](write-test-instructions/).
-2. Ask for a plan only. Require file paths, the current response/error contract, and tests for success, missing key, unknown table, and unavailable provider; do not allow edits yet.
+2. Ask for a plan only by pasting:
+
+   ```text
+   Plan `GET /schema/tables/{table_name}/summary` in `demos/module-4-6-python/` by composing the existing columns, constraints, and indexes operations. Inspect `main.py`, `providers.py`, `test_api.py`, and the scoped instructions. Preserve the API/provider boundary, API-key check, allowlist, response limits, and safe 404/503 behavior. Use fixture mode; do not add arbitrary SQL, expose records, or edit files. Return the exact files, response/error contract, tests for success, missing key, unknown table, and unavailable provider, plus any assumptions. Stop at the plan.
+   ```
+
+   Require file paths, the current response/error contract, and tests for success, missing key, unknown table, and unavailable provider; do not allow edits yet.
 3. Compare the plan with `main.py`, `providers.py`, and `test_api.py`. Mark unsupported routes, schema fields, and assumptions.
 4. Approve a bounded change only if its acceptance criteria are clear. Use a disposable branch and fixture mode if implementing.
 5. Review the diff and tests yourself; check for arbitrary SQL, new dependencies, or unrelated edits.

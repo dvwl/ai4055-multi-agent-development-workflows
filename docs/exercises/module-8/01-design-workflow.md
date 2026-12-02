@@ -18,7 +18,11 @@ Turn a multi-file Python change into stages with explicit inputs, outputs, depen
 
 Use `demos/module-8-workflows/workflow-guide.md` and the Module 1 ticket service.
 
-1. Inspect the current service, tests, call sites, and instructions without editing.
+1. Inspect the current service, tests, call sites, and instructions without editing. Then ask Copilot for a dependency-aware plan with:
+
+   ```text
+   Using `demos/module-8-workflows/workflow-guide.md` and the Module 1 ticket service, design a dependency-aware workflow for adding a filtered `find_tickets` operation. Inspect the service, tests, call sites, and instructions without editing. Return a dependency graph, stage inputs/outputs, sequential versus independent tasks, proceed/pause/fail conditions, a human approval gate before implementation, and a final verification gate. Compare two workflow designs and recommend one. Do not treat a prompt/YAML plan as an executable orchestration engine.
+   ```
 2. Draw the dependency graph for adding a filtered `find_tickets` operation.
 3. Identify which tasks must be sequential and which research tasks may happen independently.
 4. Write observable conditions for “proceed,” “pause for clarification,” and “verification failed.”

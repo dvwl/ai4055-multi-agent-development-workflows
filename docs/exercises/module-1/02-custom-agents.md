@@ -33,9 +33,15 @@ These are role designs, not security guarantees. Configure the tools available t
 
 1. In VS Code, open the Agent Customizations editor from the Command Palette (**Chat: Open Customizations**) and select **Agents**.
 2. Inspect the workspace agents. Confirm the planner and reviewer are read-oriented; compare their instructions with the implementer's.
-3. Create a custom agent in the workspace, or adapt one of the examples. Workspace agent files use `.github/agents/<name>.agent.md`.
+3. Create a custom agent in the workspace, or adapt one of the examples. Workspace agent files use `.github/agents/<name>.agent.md`. For the Security Auditor, ask Copilot to draft the file by pasting:
+
+   ```text
+   Inspect the existing workspace agents under `.github/`. Design a read-only Security Auditor for this repository with a narrow purpose, the inputs it needs, an evidence-based findings format, a clear stop condition, and only the tools it needs to inspect code. Show me the proposed `.github/agents/security-auditor.agent.md` before changing files. After I approve it, create only that agent file, then tell me how to select it in a fresh VS Code Chat and verify its actual tool activity on a bounded review. Do not edit application code. If time remains, suggest an extra challenge that contrasts this auditor with a bounded Boilerplate Generator.
+   ```
+
+   Review the proposed tool list and file before approving creation.
 4. Give it a specific purpose, the input it needs, the actions it may take, and a useful output format.
-5. Start a fresh chat, select the agent, and give it a small task that can be checked against the repository.
+5. Start a fresh chat, select the agent from the **Agent dropdown**, and give it a small task that can be checked against the repository. The agent name is a picker selection; paste the task as the chat message rather than typing `/security-auditor`.
 6. Review its response and tool activity. Do not infer that a “do not edit” sentence alone restricts the available tools.
 
 ## Individual build

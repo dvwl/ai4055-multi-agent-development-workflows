@@ -17,7 +17,11 @@ An agent has searched broadly, read generated files and long logs, and is now fo
 ## Exercise
 
 1. Identify which context is authoritative, useful, duplicate, or noise.
-2. Rewrite the request as three stages: discovery, plan/review, and implementation/verification.
+2. Rewrite the request as three stages: discovery, plan/review, and implementation/verification. Ask Copilot to draft the stages with:
+
+   ```text
+   For the scenario in this lab, sort the available context into authoritative, useful, duplicate, and noise. Rewrite the work as three stages—discovery, plan/review, and implementation/verification—and draft a compact checkpoint containing the goal, decisions, files, unresolved questions, and next action. Choose one bounded implementation stage and name only the source and test context it needs. Do not edit files. Explain what information you intentionally kept or removed.
+   ```
 3. Define a short checkpoint that preserves the goal, decisions, files, unresolved questions, and next action.
 4. Choose one bounded implementation stage and specify only the source/tests it needs.
 5. Compare the two prompts. Record what you removed and why.

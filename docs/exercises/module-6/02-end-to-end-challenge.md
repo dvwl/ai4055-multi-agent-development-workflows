@@ -15,11 +15,23 @@ nav_order: 2
 Finish the Module 5 code change by exposing `GET /schema/tables/{table_name}/summary` as the named MCP tool `get_table_summary`. Demonstrate that the answer depends on a live tool result rather than model recall.
 
 1. Run the API tests and confirm the summary route handles an allowed and non-allowlisted table.
-2. Ask a natural-language schema question without naming the tool.
+2. Ask a natural-language schema question without naming the tool. Paste this prompt into Copilot Chat and check the actual invocation:
+
+   ```text
+   Verify the end-to-end `get_table_summary` workflow from Copilot through the MCP server to the local schema API. First run the API tests and verify the summary route for an allowed and non-allowlisted table. Then ask a natural-language schema question and inspect the actual tool invocation and structured result against `schema.sql`. Confirm that customer/order records are not exposed. With my approval, stop and restart the local API to identify the failing layer and verify recovery. Do not add arbitrary SQL or expose credentials. Report three prompt/result pairs and clearly separate fixture evidence from anything not verified with MySQL.
+   ```
 3. Inspect the `get_table_summary` invocation and structured response.
 4. Compare columns, constraints, and indexes with `schema.sql` in fixture mode or MySQL Workbench in live mode.
 5. Ask for customer/order records; verify the assistant reports that this schema-only tool does not expose business data.
 6. Stop the API, repeat a request, and locate the failing layer. Restart the API and verify recovery.
+
+7. Select **security-auditor** in the **Agent dropdown** and paste this review request:
+
+   ```text
+   Review `demos/module-4-6-python/database_context/main.py` and `database_context/mcp_server.py` for authentication and trust-boundary issues in the schema-summary request path. Trace how a Copilot tool call reaches the local API, cite file/line evidence for any actionable finding, and state what you could not verify. Do not edit files, run commands, or claim the service is secure.
+   ```
+
+   Verify any finding against the actual MCP call and API behavior. Select a general-purpose agent again before making any changes.
 
 ## Optional extension
 

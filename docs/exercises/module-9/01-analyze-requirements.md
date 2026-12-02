@@ -12,7 +12,11 @@ nav_order: 1
 
 ## Task
 
-Use `demos/capstone-python/feature-request.md` as the source. Ask Copilot to produce a structured feature analysis, but do not implement anything.
+Use `demos/capstone-python/feature-request.md` as the source. Ask Copilot to produce a structured feature analysis by pasting this prompt, but do not implement anything:
+
+```text
+Read `demos/capstone-python/feature-request.md` and inspect `sample_accounts.csv`, the starter models, service, tests, and optional `seed_mysql.sql` if available. Produce a structured feature analysis covering business objective, user roles, functional/non-functional requirements, data, API, security, acceptance criteria, assumptions, and open questions. Trace each requirement to existing code, a proposed change, or missing evidence. Explicitly flag unresolved health thresholds, authorization policy, export behavior, and freshness rules, and assign each question to a human approver. Do not implement anything; stop if an unresolved decision affects authorization or tenant access.
+```
 
 1. Attach the feature request and inspect `sample_accounts.csv`, the starter models/service/tests, and (if available) the matching optional `seed_mysql.sql`.
 2. Produce sections for business objective, user roles, functional and non-functional requirements, data, API, security, acceptance criteria, assumptions, and open questions.

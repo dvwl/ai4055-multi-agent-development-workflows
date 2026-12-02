@@ -19,12 +19,15 @@ Design a narrow, reviewable path from a Copilot workflow to an approved capabili
 
 ## Lab pages
 
+0. [FastAPI primer: follow one request](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/fastapi-primer/) — optional framework introduction before the API labs
 1. [Choose the integration pattern](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/choose-integration-pattern/)
 2. [Design a tool contract](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/design-tool-contract/)
 
+The core Modules 4–6 API is intentionally GET-only and read-only. The FastAPI primer includes an optional, isolated in-memory CRUD stretch for learners who want to practice POST/PUT/PATCH/DELETE without changing the schema API.
+
 ## Guided exercise: design the tool boundary
 
-1. Read `demos/module-4-6-python/README.md` and inspect the API routes and MCP server.
+1. If FastAPI is new to you, first complete the [FastAPI primer](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/fastapi-primer/). Then read `demos/module-4-6-python/README.md` and inspect the API routes and MCP server.
 2. In a short sequence or architecture sketch, show: user → Copilot agent → MCP tool → local FastAPI operation → allowlisted schema metadata.
 3. For `get_table_columns`, record its input, success response, not-found behavior, and output limits. Identify which validations happen in the backend rather than in the prompt.
 4. Compare the agent file with the MCP configuration. Explain why the custom-agent file does not itself forward prompts to an arbitrary webhook or register API routes.

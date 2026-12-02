@@ -9,20 +9,21 @@ Course site and companion materials for **Pragmatic SDLC Automation: Implementin
 - **Provider:** Dream Catcher Consulting Sdn Bhd
 - **Course duration:** 3 days, 9:00 am–5:00 pm
 - **Course page:** [AI4055 course outline](https://www.dreamcatcher.asia/training/4055?scroll=1)
-- **Current materials:** Exercises for Modules 1–9, Python demos, and Copilot workspace customizations.
-- **Course structure:** Modules 1–9 across Day 1 (declarative workspace context and agent design), Day 2 (Python pro-code tool extensibility), and Day 3 (governance and lifecycle workflows).
+- **Current materials:** Setup introduction (Module 0), exercises for Modules 1–9, Python demos, and Copilot workspace customizations.
+- **Course structure:** Module 0 covers account and workspace setup; Modules 1–9 span Day 1 (declarative workspace context and agent design), Day 2 (Python pro-code tool extensibility), and Day 3 (governance and lifecycle workflows).
 
-[Start Module 1 →](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/) · [Browse all exercises](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/) · [Course Info](https://www.dreamcatcher.asia/training/4055?scroll=1)
+[Start Module 0 →](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-0/) · [Browse all exercises](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/) · [Course Info](https://www.dreamcatcher.asia/training/4055?scroll=1)
 
 ## Start here
 
 New learners should:
 
 1. Review the [AI4055 course outline](https://www.dreamcatcher.asia/training/4055?scroll=1).
-2. Begin with [Module 1: Introduction to Copilot Multi-Agent Architecture](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/). Its labs introduce the Python demo, custom agents, and skills before later modules add more tooling.
-3. Install VS Code with GitHub Copilot enabled and Python 3.9 or later. Modules 1–3 and the capstone need no database; Modules 4–6 list their extra requirements in the demo README.
-4. Clone this repository and open its root folder in VS Code so workspace agents, instructions, prompts, and skills are available.
-5. Before coding, run the Module 1 baseline tests from `demos/module-1-python/`:
+2. Complete [Module 0: GitHub Copilot introduction](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-0/) to prepare your account and tools, clone the repository, and find Copilot Chat.
+3. Continue with [Module 1: Introduction to Copilot Multi-Agent Architecture](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-1/). Its labs introduce the Python demo, custom agents, and skills before later modules add more tooling.
+4. Use VS Code with GitHub Copilot enabled and Python 3.9 or later. Modules 1–3 and the capstone need no database; Modules 4–6 list their extra requirements in the demo README.
+5. Open the repository root in VS Code so workspace agents, instructions, prompts, and skills are available.
+6. Before coding, run the Module 1 baseline tests from `demos/module-1-python/`:
 
    ```console
    python -m unittest discover -s tests -v

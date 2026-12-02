@@ -8,7 +8,9 @@ nav_order: 5
 
 # Module 5: Bridging the Database Context
 
-Build a small Python API that exposes approved MySQL schema context—not a general-purpose database console. Work from `demos/module-4-6-python/`; the synthetic mode and tests run without a MySQL server.
+Build a small Python API that exposes approved schema context—not a general-purpose database console. Work from `demos/module-4-6-python/` in the recommended fixture mode. **MySQL Server, Workbench, WSL, Docker, and a database account are not required** for the core labs; MySQL is optional live-comparison practice only.
+
+New to FastAPI? Start with the short [Module 4 FastAPI primer](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/fastapi-primer/), which follows one request through a route, dependencies, provider, and test.
 
 ## Learning outcomes
 
@@ -29,7 +31,7 @@ Build a small Python API that exposes approved MySQL schema context—not a gene
 3. Try a table name outside the configured allowlist and an invalid identifier. Confirm the backend rejects them without running caller-supplied SQL.
 4. Trace a table name from the route to the repository. Identify where the allowlist is checked and where ordinary SQL values are parameterized.
 5. Review the response-size and metadata-row caps. Explain why prompt instructions alone cannot enforce them.
-6. If a local MySQL instance is available, use the synthetic schema script and a dedicated read-only account, configure `.env`, then repeat the checks against the active database. Do not use production data.
+6. Optional only: if an approved local MySQL instance is available, use the synthetic schema script and a dedicated read-only account, configure `.env`, then repeat the checks against the active database. Otherwise, stay in fixture mode and record live-MySQL behavior as not verified. Do not use production data.
 
 Complete Lab 2 by implementing `GET /schema/tables/{table_name}/summary`. Return bounded columns, constraints, and indexes with one truncation indicator; preserve authentication and the safe not-found behavior. Module 6 then connects this route through a named MCP tool. The demo exposes schema metadata only, not customer or order records.
 

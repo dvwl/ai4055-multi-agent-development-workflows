@@ -29,13 +29,19 @@ Use Agent Mode to explore an unfamiliar Python workspace and produce an evidence
 
 ## Task
 
-Start a new Agent Mode conversation using the selected model. Ask it to:
+Start a new Agent Mode conversation using the selected model, then paste:
 
-- Trace how a ticket is represented and how the service filters and sorts tickets.
-- Name the files and tests that support its explanation.
-- Propose a multi-file refactor that adds one `find_tickets` operation with optional status and minimum-priority filters, ordered by descending priority and then ticket ID.
-- List acceptance criteria, tests to add, and assumptions.
-- Stop without editing files or running commands.
+```text
+Inspect the Module 1 ticket-service code and tests. Explain how a ticket is represented and how the current service filters and sorts tickets, citing the relevant file paths. Propose a `find_tickets` operation with optional status and minimum-priority filters, ordered by descending priority and then ascending ticket ID. Give acceptance criteria, tests for filters, ties, empty input, and input immutability, assumptions, and your model choice rationale. Do not edit files or run commands; stop at the plan.
+```
+
+Check that its response:
+
+- Traces how a ticket is represented and how the service filters and sorts tickets.
+- Names the files and tests that support its explanation.
+- Proposes a multi-file refactor that adds one `find_tickets` operation with optional status and minimum-priority filters, ordered by descending priority and then ticket ID.
+- Lists acceptance criteria, tests to add, and assumptions.
+- Stops without editing files or running commands.
 
 Use repository search and inspect the named source files yourself. Treat the response as a proposal, not proof.
 

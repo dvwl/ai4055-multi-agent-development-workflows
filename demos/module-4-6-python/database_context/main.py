@@ -73,6 +73,6 @@ def get_indexes(table_name: str, provider: Any = Depends(get_provider)) -> dict[
     return _call(lambda: provider.get_indexes(table_name))
 
 
-@app.get("/schema/tables/{table_name}/ddl", dependencies=[Depends(require_tool_key)])
+@app.get("/schema/tables/{table_name}/ddl")
 def get_ddl(table_name: str, provider: Any = Depends(get_provider)) -> dict[str, Any]:
     return _call(lambda: provider.get_ddl(table_name))

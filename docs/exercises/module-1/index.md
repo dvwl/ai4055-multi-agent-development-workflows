@@ -11,6 +11,7 @@ has_children: true
 
 ## Before you start
 
+- New to GitHub Copilot or not sure how to clone the repository? Complete [Module 0: GitHub Copilot introduction](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-0/) first.
 - VS Code with GitHub Copilot enabled and access to Agent Mode.
 - Python 3.9 or later.
 - This repository opened as the VS Code workspace root so its `.github/agents/` and `.github/skills/` customizations are available.

@@ -37,7 +37,13 @@ Classify each rule in this worksheet:
 | Review only; do not modify files |  |  |
 | For this change, preserve the current public function signature |  |  |
 
-Ask Copilot which instructions should apply to `main.py`, `providers.py`, and `tests/test_api.py`. Verify the paths and frontmatter yourself; do not treat the model's explanation as proof that a rule was loaded.
+Ask Copilot which instructions should apply to `main.py`, `providers.py`, and `tests/test_api.py`. Paste:
+
+```text
+Inspect `.github/copilot-instructions.md`, the Python source and test instruction files, the Python reviewer agent, and `.github/prompts/08-refactor-plan.prompt.md`. For `demos/module-4-6-python/database_context/main.py`, `providers.py`, and `tests/test_api.py`, map which rules apply and explain why. Classify the sample rules as repository-wide, path-specific, agent-role, or one-time task guidance. Verify the paths and `applyTo` patterns; separate guidance from actual enforcement. Do not edit files.
+```
+
+Verify the paths and frontmatter yourself; do not treat the model's explanation as proof that a rule was loaded.
 
 ## Example response
 

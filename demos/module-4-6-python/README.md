@@ -8,7 +8,11 @@ This single starter is used progressively:
 | 5 — Database context | Run the FastAPI service, inspect safe MySQL metadata operations, and implement/test a table-summary endpoint. |
 | 6 — Hands-on lab | Add the summary operation to the MCP stdio server, connect it to Copilot, and verify the actual tool call. |
 
-The default **fixture mode** runs offline with synthetic schema metadata. Optional MySQL mode reads metadata from a local training database. Both modes expose only a fixed allowlist of read-only schema operations; there is no arbitrary SQL endpoint.
+Learners who are new to FastAPI can use the [course-site FastAPI primer](https://dvwl.github.io/ai4055-multi-agent-development-workflows/exercises/module-4/fastapi-primer/) before the Module 5 API walkthrough. It traces a real route, its dependencies, provider, errors, and test.
+
+The recommended course path is **fixture mode**: it runs offline with synthetic schema metadata and needs no MySQL Server, MySQL Workbench, WSL, Docker, or database account. The API returns the fixture data through the same routes used by the labs. Optional MySQL mode is only for learners who want to compare those results with a live local server. Both modes expose only a fixed allowlist of read-only schema operations; there is no arbitrary SQL endpoint.
+
+The synthetic fixture is an in-memory Python dictionary defined in `database_context/providers.py` (`FIXTURE`); it does not read or write JSON, CSV, or SQLite files. Its reference DDL is in `schema.sql`. Learners can inspect those files directly if they cannot start a local API; however, a running fixture-mode API is needed to exercise the HTTP and MCP request paths.
 
 This starter returns **schema metadata only**. It does not query customer/order records or provide the telemetry endpoint described in the original capstone outline. The capstone's account records are separate in-memory synthetic fixtures.
 
@@ -28,7 +32,9 @@ py -3.11 -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Edit `.env` and replace `TOOL_API_KEY` with a local throwaway value. Keep `.env` untracked. For fixture mode, leave `SCHEMA_SOURCE=fixture`.
+Edit `.env` and replace `TOOL_API_KEY` with a local throwaway value. Keep `.env` untracked; `.gitignore` excludes it. The app uses `python-dotenv`'s default `load_dotenv()` behavior, which loads `.env` from the working directory/parent directories. It does not automatically load `.env.local`, so use the documented `.env` filename. For fixture mode, leave `SCHEMA_SOURCE=fixture` (the default). No MySQL connection settings are needed.
+
+In VS Code, select this demo's `.venv\Scripts\python.exe` using **Python: Select Interpreter**. Pylance may otherwise use system Python and report `fastapi.testclient` unresolved. Verify the import with the command in the Module 5 lab; if it succeeds but the warning remains, restart the Pylance language server.
 
 Run the tests:
 
@@ -46,7 +52,7 @@ Open `http://127.0.0.1:8000/docs` and try `GET /health`, then use an `X-API-Key`
 
 ## Optional live MySQL mode
 
-Fixture mode remains the default. MySQL Workbench is a client, not a database server; pair it with a locally installed MySQL Server or use it to connect to the Docker option below.
+Skip this entire section if MySQL is unavailable or blocked by company-device policy. The fixture-mode API and exercises still work without it; record live-MySQL verification as not performed. MySQL Workbench is only a client, not a database server; a live comparison also requires a locally installed MySQL Server or the Docker option below.
 
 ### Workbench with a locally installed MySQL Server
 
@@ -99,3 +105,7 @@ The baseline MCP server provides `list_schema_tables`, `get_table_columns`, `get
 ## Test limits
 
 The unit/API suite uses fixture mode and does not require MySQL or a Copilot account. It does not prove live MySQL privileges, OS secret handling, MCP discovery in every Copilot surface, or production authorization. Record those checks separately when unavailable.
+
+## Optional instructor-led bug-fix stretch
+
+The `bug-lab/` folder contains a separate expected-failing security regression test for the Modules 4–6 exercise. The regular starter suite is unchanged. Use the `security-auditor` agent to locate the issue, then the `python-implementer` agent to make a reviewed fix and add a regression test. Keep the service on loopback and use fixture data only.

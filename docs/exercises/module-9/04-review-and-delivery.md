@@ -12,7 +12,11 @@ nav_order: 4
 
 ## Review simulation
 
-1. Ask the reviewer agent to inspect the final diff without edits.
+1. Select the reviewer agent in the Agent dropdown and ask it to inspect the final diff without edits. Paste:
+
+   ```text
+   Review the final capstone diff without editing. Independently check tenant filters, authorization assumptions, bounded results, errors, and test coverage. Return actionable findings with file/line evidence and classify each by impact; do not implement fixes. Then summarize the actual changed structure and data flow from source, verify each claim against code, and draft a pull-request description covering requirements, design, security, tests actually run, risks, and evidence. Do not open or merge a PR; leave the final approval to an authorized human.
+   ```
 2. Independently check tenant filters, authorization assumptions, bounded results, errors, and test coverage.
 3. Classify findings by impact, cite evidence, and record the fix or accepted limitation.
 4. Generate a structural summary from changed source files, not the initial plan. Verify each component and data flow against code.

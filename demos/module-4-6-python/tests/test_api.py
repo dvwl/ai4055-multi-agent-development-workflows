@@ -30,6 +30,11 @@ class SchemaApiTests(unittest.TestCase):
 
         self.assertEqual(401, response.status_code)
 
+    def test_ddl_endpoint_requires_api_key(self) -> None:
+        response = self.client.get("/schema/tables/orders/ddl")
+
+        self.assertEqual(401, response.status_code)
+
     def test_lists_fixture_tables_with_valid_key(self) -> None:
         response = self.client.get("/schema/tables", headers={"X-API-Key": "test-only-key"})
 

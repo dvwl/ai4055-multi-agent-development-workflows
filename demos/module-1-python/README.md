@@ -10,7 +10,7 @@ Requires Python 3.9 or later. Open a terminal in this directory and run:
 python -m unittest discover -s tests -v
 ```
 
-The baseline tests cover the existing filter and sort operations. The reviewed-refactor lab asks learners to add a combined operation and focused tests.
+The tests cover the filter and sort helpers, plus `find_tickets`, which combines optional status and minimum-priority filters with the same priority/ID ordering.
 
 ## Workspace setup
 
